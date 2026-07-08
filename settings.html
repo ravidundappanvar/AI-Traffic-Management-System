@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AI Traffic Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand">AI Traffic System</a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="monitoring.html">Monitoring</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html" style="color: var(--primary-color);">Settings</a>
+            <a href="login.html" class="btn btn-danger" style="margin-left: 20px;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="margin-bottom: 20px;">System Configuration</h2>
+        
+        <div class="grid-layout">
+            <div class="glass-panel">
+                <h3>General Settings</h3>
+                <div class="setting-item">
+                    <span>AI Module Status</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Camera Network</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Dark Mode Theme</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Voice Alerts (Simulation)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="voice-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <h3>Signal Timer Configuration</h3>
+                <div class="setting-item" style="flex-direction: column; align-items: flex-start;">
+                    <label style="margin-bottom: 10px;">Max Green Light Duration (sec)</label>
+                    <input type="number" value="120" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: white;">
+                </div>
+                <div class="setting-item" style="flex-direction: column; align-items: flex-start;">
+                    <label style="margin-bottom: 10px;">Min Green Light Duration (sec)</label>
+                    <input type="number" value="15" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: white;">
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn btn-primary" onclick="alert('Settings Saved!')">Save Configuration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load setting
+        const voiceToggle = document.getElementById('voice-toggle');
+        const voiceEnabled = localStorage.getItem('voiceAlerts') !== 'false'; // Default to true if not set
+        voiceToggle.checked = voiceEnabled;
+
+        // Save setting on change
+        voiceToggle.addEventListener('change', (e) => {
+            localStorage.setItem('voiceAlerts', e.target.checked);
+        });
+    </script>
+</body>
+</html>

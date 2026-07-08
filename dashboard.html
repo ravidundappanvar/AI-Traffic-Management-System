@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Traffic Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand">AI Traffic System</a>
+        <div class="nav-links">
+            <a href="dashboard.html" style="color: var(--primary-color);">Dashboard</a>
+            <a href="monitoring.html">Monitoring</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="login.html" class="btn btn-danger" style="margin-left: 20px;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>System Overview</h2>
+            <div id="live-clock">--:--:--</div>
+        </div>
+
+        <div class="grid-layout" style="margin-bottom: 30px;">
+            <div class="glass-panel stat-card">
+                <h3>Total Intersections</h3>
+                <div class="value">42</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <h3>Total Vehicles Today</h3>
+                <div class="value" id="total-vehicles">24,520</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <h3>Avg Waiting Time</h3>
+                <div class="value" style="color: var(--warning-color);">38s</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-color: var(--danger-color);">
+                <h3>Emergencies Handled</h3>
+                <div class="value" style="color: var(--danger-color);">3</div>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="glass-panel">
+                <h3 style="margin-bottom: 15px;">Live Traffic Status</h3>
+                <div class="road-status">
+                    <div><span class="status-dot status-low"></span>Road A (North)</div>
+                    <span style="color: var(--primary-color);">Low</span>
+                </div>
+                <div class="road-status">
+                    <div><span class="status-dot status-medium"></span>Road B (South)</div>
+                    <span style="color: var(--warning-color);">Medium</span>
+                </div>
+                <div class="road-status">
+                    <div><span class="status-dot status-high"></span>Road C (East)</div>
+                    <span style="color: var(--danger-color);">Heavy</span>
+                </div>
+                <div class="road-status">
+                    <div><span class="status-dot status-low"></span>Road D (West)</div>
+                    <span style="color: var(--primary-color);">Low</span>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <h3 style="margin-bottom: 15px; color: var(--danger-color);">Emergency Alerts</h3>
+                <div id="emergency-alerts">
+                    <p style="color: var(--text-muted); text-align: center; padding: 20px 0;">No Active Alerts</p>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="monitoring.html" class="btn btn-primary">Go to Monitoring</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
